@@ -51,7 +51,7 @@ jobs:
     # Coverage runs the same tests in the merge queue. Release/manual runs keep
     # this matrix because test-coverage.yml does not run on those events.
     if: github.event_name != 'merge_group'
-    runs-on: ${{ matrix.skip && 'piston-4cpu-ubuntu-2604' || 'piston-6cpu-ubuntu-2604' }}
+    runs-on: ${{ matrix.skip && 'piston-8cpu-ubuntu-2604' || 'piston-6cpu-ubuntu-2604' }}
     strategy:
       fail-fast: false
       matrix:

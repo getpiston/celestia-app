@@ -26,7 +26,7 @@ jobs:
   # the merge job fails if this list misses one.
   test-coverage-shard:
     name: test-coverage-shard (${{ matrix.shard }})
-    runs-on: ${{ matrix.shard == 'app-test' && 'piston-4cpu-ubuntu-2604' || 'piston-2cpu-ubuntu-2604' }}
+    runs-on: piston-2cpu-ubuntu-2604
     permissions:
       contents: read
     strategy:
