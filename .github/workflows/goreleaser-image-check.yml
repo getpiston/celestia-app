@@ -12,7 +12,7 @@ jobs:
     # The result depends only on the pinned version, which a merge cannot change
     # without a textual conflict, so the PR run is enough.
     if: github.event_name != 'merge_group'
-    runs-on: piston-4cpu-ubuntu-2604
+    runs-on: piston-2cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
       - name: Verify the goreleaser-cross image exists

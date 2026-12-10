@@ -90,7 +90,7 @@ runs:
       run: sh docker/download-go-modules.sh "$MODULE_DIRECTORY"
     - name: Save Go module cache
       if: inputs.save-module-cache == 'true' && steps.gomod-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+      uses: actions/cache/save@v6.1.0
       with:
         path: ${{ steps.keys.outputs.gomodcache }}
         key: ${{ steps.keys.outputs.gomod }}

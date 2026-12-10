@@ -29,7 +29,7 @@ jobs:
   # pull_request the native path filter already handles this, but the changes
   # job is harmless and keeps the logic consistent.
   changes:
-    runs-on: piston-4cpu-ubuntu-2604
+    runs-on: piston-2cpu-ubuntu-2604
     outputs:
       proto: ${{ steps.filter.outputs.proto }}
       protogen: ${{ steps.filter.outputs.protogen }}

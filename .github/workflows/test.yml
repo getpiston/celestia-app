@@ -51,7 +51,7 @@ jobs:
     # Coverage runs the same tests in the merge queue. Release/manual runs keep
     # this matrix because test-coverage.yml does not run on those events.
     if: github.event_name != 'merge_group'
-    runs-on: ${{ (matrix.skip || contains(fromJSON('["TestIntegration.*", "TestBigBlob.*|TestStandardSDK.*", "TestSquareSize.*|TestPriority.*"]'), matrix.pattern)) && 'piston-4cpu-ubuntu-2604' || 'piston-6cpu-ubuntu-2604' }}
+    runs-on: ${{ matrix.skip && 'piston-4cpu-ubuntu-2604' || 'piston-6cpu-ubuntu-2604' }}
     strategy:
       fail-fast: false
       matrix:
@@ -139,7 +139,7 @@ jobs:
         timeout-minutes: 20
 
   test:
-    runs-on: piston-4cpu-ubuntu-2604
+    runs-on: piston-2cpu-ubuntu-2604
     # The separately required test-coverage statuses gate the merge-group Go
     # suite. This aggregate gates the additional tests and ordinary PR suite.
     needs: [go-test, test-util, test-scripts, test-e2e-compile, test-multiplexer, build-e2e-artifacts, test-docker-e2e, test-arm64]

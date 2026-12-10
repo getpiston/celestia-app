@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: piston-4cpu-ubuntu-2604
+    runs-on: piston-2cpu-ubuntu-2604
     permissions:
       contents: write
       pull-requests: write

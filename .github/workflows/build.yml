@@ -20,7 +20,7 @@ jobs:
         run: echo "key=$(grep -E '^CELESTIA_V[0-9]+_VERSION' Makefile | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - name: Cache embedded binaries
         # Not build-e2e-artifacts' key: its tarballs are repacked from images and fail the release checksums.
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             internal/embedding/celestia-app_linux_*_amd64.tar.gz
