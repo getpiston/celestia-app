@@ -8,7 +8,7 @@ jobs:
     # Run only on PRs. Broken markdown doesn't affect the chain so it doesn't
     # need to gate the merge queue.
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -28,7 +28,7 @@ jobs:
 
   markdown-link-check:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
