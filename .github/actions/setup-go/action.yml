@@ -7,6 +7,10 @@ inputs:
   cache-key-suffix:
     description: Separates build caches warmed for a different job set, e.g. test-arm64.
     default: ""
+  save-module-cache:
+    description: Save the module cache when its restore missed. Every job downloads
+      the same modules, so one job sets this and its save serves them all.
+    default: "false"
   golangci-lint-cache:
     description: Also restore the golangci-lint analysis cache.
     default: "false"
@@ -61,6 +65,7 @@ runs:
           echo "gocache=$(go env GOCACHE)"
         } >> "$GITHUB_OUTPUT"
     - name: Restore Go module cache
+      id: gomod-cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
       with:
         path: ${{ steps.keys.outputs.gomodcache }}
@@ -83,3 +88,9 @@ runs:
       env:
         MODULE_DIRECTORY: ${{ inputs.module-directory }}
       run: sh docker/download-go-modules.sh "$MODULE_DIRECTORY"
+    - name: Save Go module cache
+      if: inputs.save-module-cache == 'true' && steps.gomod-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6.1.0
+      with:
+        path: ${{ steps.keys.outputs.gomodcache }}
+        key: ${{ steps.keys.outputs.gomod }}

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   rust-lumina-latency-monitor:
-    runs-on: ubuntu-latest
+    runs-on: piston-6cpu-ubuntu-2604
     defaults:
       run:
         working-directory: tools/lumina-latency-monitor

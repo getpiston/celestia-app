@@ -9,16 +9,29 @@ jobs:
     # `make build` on the combined result there, and the coverage suite compiles
     # every package.
     if: github.event_name != 'merge_group'
-    runs-on: ${{ github.event_name != 'pull_request' && vars.TRUSTED_CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: piston-6cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
       - uses: ./.github/actions/setup-go
+        with:
+          save-module-cache: "true"
+      - name: Compute embedded binaries cache key
+        id: embedded
+        run: echo "key=$(grep -E '^CELESTIA_V[0-9]+_VERSION' Makefile | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Cache embedded binaries
+        # Not build-e2e-artifacts' key: its tarballs are repacked from images and fail the release checksums.
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            internal/embedding/celestia-app_linux_*_amd64.tar.gz
+            internal/embedding/.embed_version_celestia-app_linux_*_amd64.tar.gz
+          key: embedded-release-binaries-linux-amd64-${{ steps.embedded.outputs.key }}
       - name: build
         run: make build
 
   build-fibre:
     name: build-fibre
-    runs-on: ${{ github.event_name != 'pull_request' && vars.TRUSTED_CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: piston-6cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
       - uses: ./.github/actions/setup-go
@@ -27,7 +40,7 @@ jobs:
 
   build-32bit:
     name: build-32bit
-    runs-on: ${{ github.event_name != 'pull_request' && vars.TRUSTED_CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: piston-6cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
       - uses: ./.github/actions/setup-go

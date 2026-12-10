@@ -16,7 +16,7 @@ jobs:
     # Guard on the tag as well as the prerelease flag: the flag is set per
     # release and a testnet tag published without it would otherwise sync.
     if: github.event.release.prerelease == false && !contains(github.event.release.tag_name, '-')
-    runs-on: ubuntu-latest
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       # Pinned to a commit SHA: this job holds LINEAR_ACCESS_KEY, so a repointed
       # mutable tag would run third-party code alongside the credential.

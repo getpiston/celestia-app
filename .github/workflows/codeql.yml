@@ -34,7 +34,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: piston-6cpu-ubuntu-2604
     timeout-minutes: 60
 
     strategy:
