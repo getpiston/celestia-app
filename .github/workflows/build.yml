@@ -9,7 +9,7 @@ jobs:
     # `make build` on the combined result there, and the coverage suite compiles
     # every package.
     if: github.event_name != 'merge_group'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -19,7 +19,7 @@ jobs:
 
   build-fibre:
     name: build-fibre
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -29,7 +29,7 @@ jobs:
 
   build-32bit:
     name: build-32bit
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0

@@ -10,7 +10,7 @@ on:
 jobs:
   goreleaser-check:
     if: github.event_name == 'release'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -39,7 +39,7 @@ jobs:
   goreleaser:
     if: github.event_name == 'release'
     needs: goreleaser-check
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     permissions:
       contents: read

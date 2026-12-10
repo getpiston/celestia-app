@@ -24,7 +24,7 @@ permissions: {}
 jobs:
   request-reviewers:
     if: ${{ github.event_name != 'pull_request_target' || !github.event.pull_request.draft }}
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 5
     permissions:

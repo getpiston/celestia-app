@@ -13,7 +13,7 @@ jobs:
     # already runs every package without -short on PRs, and test-short was the
     # slowest job in this workflow.
     if: github.event_name == 'pull_request'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -35,7 +35,7 @@ jobs:
 
   test-e2e-compile:
     if: github.event_name == 'pull_request'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -53,7 +53,7 @@ jobs:
     # Coverage runs the same tests in the merge queue. Release/manual runs keep
     # this matrix because test-coverage.yml does not run on those events.
     if: github.event_name != 'merge_group'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     strategy:
       fail-fast: false
@@ -106,7 +106,7 @@ jobs:
     # The coverage suite excludes test/util, including its own regression tests.
     # Keep these tests on the combined merge result when go-test is skipped.
     if: github.event_name == 'merge_group'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -143,7 +143,7 @@ jobs:
         timeout-minutes: 20
 
   test:
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     # The separately required test-coverage statuses gate the merge-group Go
     # suite. This aggregate gates the additional tests and ordinary PR suite.
@@ -161,7 +161,7 @@ jobs:
     # Run only in the merge queue and on release branches. Not needed for PR
     # feedback since unit tests already validate module correctness.
     if: github.event_name != 'pull_request'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -175,7 +175,7 @@ jobs:
     # Run only in the merge queue and on release branches since E2E tests only
     # run there.
     if: github.event_name != 'pull_request'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
@@ -241,7 +241,7 @@ jobs:
     needs: build-e2e-artifacts
     # Run only in the merge queue and on release branches.
     if: github.event_name != 'pull_request'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     strategy:
       # Don't cancel the other e2e tests when one fails; each test is

@@ -32,7 +32,7 @@ jobs:
   auto-tidy:
     name: auto-tidy
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    # retrigger runs
+    # retrigger runs.
     runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 15
     env:
