@@ -18,6 +18,7 @@ on:
 
 jobs:
   build-e2e-image:
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
@@ -79,6 +80,7 @@ jobs:
   # needs it via an artifact, rather than rebuilding it in each matrix job.
   build-latency-monitor-image:
     needs: build-e2e-image
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
@@ -108,6 +110,7 @@ jobs:
   # for TestByzantineProposer. It is never published.
   build-malicious-image:
     needs: build-e2e-image
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
@@ -135,6 +138,7 @@ jobs:
 
   test-nightly:
     needs: [build-e2e-image, build-latency-monitor-image, build-malicious-image]
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     # Generous budget so the retried sync tests (up to 3 attempts of up to 30
     # minutes each) have headroom without prematurely killing the long-running
@@ -301,6 +305,7 @@ jobs:
           CHAOS_REQUIRE_NETEM: ${{ matrix.test == 'TestChaos' && 'true' || '' }}
 
   test-race:
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 60
     strategy:
@@ -331,6 +336,7 @@ jobs:
   # adding a target to scripts/fuzz_targets.txt needs no workflow edit. A
   # matrix is capped at 256 jobs; the registry is well below that.
   fuzz-targets:
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 10
     outputs:
@@ -369,6 +375,7 @@ jobs:
   test-fuzz:
     name: fuzz ${{ matrix.target }}
     needs: fuzz-targets
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     permissions:
       contents: read
@@ -471,6 +478,7 @@ jobs:
 
   notify-slack-on-failure:
     name: Notify Slack on failure
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     needs: [build-e2e-image, build-latency-monitor-image, build-malicious-image, test-nightly, test-race, fuzz-targets, test-fuzz]
     if: ${{ always() && contains(needs.*.result, 'failure') }}

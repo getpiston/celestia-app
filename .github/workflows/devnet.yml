@@ -94,6 +94,7 @@ jobs:
     strategy:
       matrix:
         arch: [amd64, arm64]
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2402
     env:
       IMAGE: ghcr.io/celestiaorg/celestia-devnet-validator
@@ -115,6 +116,7 @@ jobs:
 
   manifests:
     needs: [build-test, publish]
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2402
     permissions:
       packages: write

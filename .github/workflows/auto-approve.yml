@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   auto-approve:
+    # retrigger runs
     runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 10
     environment: auto-approve
