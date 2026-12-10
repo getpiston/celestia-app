@@ -32,7 +32,8 @@ jobs:
   auto-tidy:
     name: auto-tidy
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 15
     env:
       # The `secrets` context is not available in `if:` conditions, so surface

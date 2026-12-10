@@ -13,7 +13,8 @@ on:
 
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 15
     permissions:
       contents: read
@@ -32,7 +33,8 @@ jobs:
 
   notify-slack-on-failure:
     name: Notify Slack on failure
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     needs: smoke
     if: ${{ always() && needs.smoke.result == 'failure' }}
     steps:

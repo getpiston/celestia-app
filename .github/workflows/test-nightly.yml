@@ -18,7 +18,8 @@ on:
 
 jobs:
   build-e2e-image:
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
         if: ${{ inputs.tag == '' }}
@@ -79,7 +80,8 @@ jobs:
   # needs it via an artifact, rather than rebuilding it in each matrix job.
   build-latency-monitor-image:
     needs: build-e2e-image
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -108,7 +110,8 @@ jobs:
   # for TestByzantineProposer. It is never published.
   build-malicious-image:
     needs: build-e2e-image
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -135,7 +138,8 @@ jobs:
 
   test-nightly:
     needs: [build-e2e-image, build-latency-monitor-image, build-malicious-image]
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     # Generous budget so the retried sync tests (up to 3 attempts of up to 30
     # minutes each) have headroom without prematurely killing the long-running
     # upgrade tests.
@@ -301,7 +305,8 @@ jobs:
           CHAOS_REQUIRE_NETEM: ${{ matrix.test == 'TestChaos' && 'true' || '' }}
 
   test-race:
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -331,7 +336,8 @@ jobs:
   # adding a target to scripts/fuzz_targets.txt needs no workflow edit. A
   # matrix is capped at 256 jobs; the registry is well below that.
   fuzz-targets:
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
@@ -369,7 +375,8 @@ jobs:
   test-fuzz:
     name: fuzz ${{ matrix.target }}
     needs: fuzz-targets
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     permissions:
       contents: read
       # Deletes this target's superseded corpus cache entries.
@@ -471,7 +478,8 @@ jobs:
 
   notify-slack-on-failure:
     name: Notify Slack on failure
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     needs: [build-e2e-image, build-latency-monitor-image, build-malicious-image, test-nightly, test-race, fuzz-targets, test-fuzz]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
     steps:

@@ -23,7 +23,8 @@ permissions:
 
 jobs:
   warm:
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
@@ -101,7 +102,8 @@ jobs:
     # Keeps the newest two build and lint cache generations saved on this ref.
     needs: [warm, warm-arm64]
     if: always()
-    runs-on: ubuntu-latest
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2604
     permissions:
       actions: write
     env:

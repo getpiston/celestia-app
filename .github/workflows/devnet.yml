@@ -31,7 +31,7 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: piston-4cpu-ubuntu-2402
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
@@ -94,7 +94,8 @@ jobs:
     strategy:
       matrix:
         arch: [amd64, arm64]
-    runs-on: ubuntu-24.04
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2402
     env:
       IMAGE: ghcr.io/celestiaorg/celestia-devnet-validator
       TAG: ${{ needs.build-test.outputs.tag }}
@@ -115,7 +116,8 @@ jobs:
 
   manifests:
     needs: [build-test, publish]
-    runs-on: ubuntu-24.04
+    # retrigger runs.
+    runs-on: piston-4cpu-ubuntu-2402
     permissions:
       packages: write
     env:
