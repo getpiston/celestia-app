@@ -27,3 +27,5 @@ Markdown files must conform to [GitHub Flavored Markdown](https://github.github.
 
 - [markdownlint](https://github.com/DavidAnson/markdownlint)
 - [Markdown Table Prettifier](https://github.com/darkriszty/MarkdownTablePrettify-VSCodeExt)
+
+<!-- Piston runners trial, round 1 -->
